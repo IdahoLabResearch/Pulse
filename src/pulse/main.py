@@ -14,7 +14,7 @@ class Pulse:
             x (list): A list of x values
             y (list): A list of y values
             n (int): The desired quantity of downsampled records
-            threshold (float): *default 90* The desired threshold for changes in data to be considered outliers, as a percentile
+            threshold (float): **default 90** The desired threshold for changes in data to be considered outliers, as a percentile
             proportion (float): **default 5** Ratio of uniform records to outliers that should be sampled and returned
 
         Returns:
