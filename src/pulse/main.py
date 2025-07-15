@@ -1,21 +1,21 @@
 import numpy as np
 
 
-class Asymptote:
+class Pulse:
 
     @staticmethod
     def downsample(
         x: list, y: list, n: int, threshold: float = 90, proportion: int = 5
     ) -> tuple[np.ndarray, np.ndarray]:
         """
-        Downsamples uniform data, retaining mostly sparse meaningful data like outliers or asymptotes
+        Downsamples uniform data, retaining sparse data like outliers or asymptotes
 
         Args:
             x (list): A list of x values
             y (list): A list of y values
             n (int): The desired quantity of downsampled records
             threshold (float): *default 90* The desired threshold for changes in data to be considered outliers, as a percentile
-            proportion (float): **default 5** Ratio of outliers returned in the downsampled dataset will be no more than the inverse of this value
+            proportion (float): **default 5** Ratio of uniform records to outliers that should be sampled and returned
 
         Returns:
             tuple: A tuple containing two numpy arrays

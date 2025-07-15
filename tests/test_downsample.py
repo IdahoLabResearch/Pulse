@@ -1,6 +1,6 @@
 import pytest
 
-from ..src import Asymptote
+from ..src import Pulse
 
 import random
 
@@ -17,7 +17,7 @@ x = sorted([round(random.uniform(0, 10), 2) for _ in range(25)])
 y = [round(random.uniform(-10, 10), 2) for _ in range(25)]
 
 
-asymptote = Asymptote()
+pulse = Pulse()
 
 
 def test_input_lengths():
@@ -25,42 +25,42 @@ def test_input_lengths():
     del index_x[-1]
 
     with pytest.raises(IndexError):
-        asymptote.downsample(index_x, y, n)
+        pulse.downsample(index_x, y, n)
 
 
 def test_n():
 
-    downsampled_x, downsampled_y = asymptote.downsample(x, y, n)
+    downsampled_x, downsampled_y = pulse.downsample(x, y, n)
 
     assert len(downsampled_x) == n
     assert len(downsampled_y) == n
 
     with pytest.raises(ValueError):
-        asymptote.downsample(x, y, 26)
+        pulse.downsample(x, y, 26)
 
     with pytest.raises(ValueError):
-        asymptote.downsample(x, y, 0)
+        pulse.downsample(x, y, 0)
 
     with pytest.raises(ValueError):
-        asymptote.downsample(x, y, -1)
+        pulse.downsample(x, y, -1)
 
 
 def test_threshold():
 
     with pytest.raises(ValueError):
-        asymptote.downsample(x, y, n, 0, default_proportion)
+        pulse.downsample(x, y, n, 0, default_proportion)
 
     with pytest.raises(ValueError):
-        asymptote.downsample(x, y, n, -1, default_proportion)
+        pulse.downsample(x, y, n, -1, default_proportion)
 
     with pytest.raises(ValueError):
-        asymptote.downsample(x, y, n, 101, default_proportion)
+        pulse.downsample(x, y, n, 101, default_proportion)
 
 
 def test_proportion():
 
     with pytest.raises(ValueError):
-        asymptote.downsample(x, y, n, default_threshold, -1)
+        pulse.downsample(x, y, n, default_threshold, -1)
 
     with pytest.raises(ValueError):
-        asymptote.downsample(x, y, n, default_threshold, 0)
+        pulse.downsample(x, y, n, default_threshold, 0)
